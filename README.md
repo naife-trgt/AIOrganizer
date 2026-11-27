@@ -39,9 +39,11 @@ The following screenshots show the current Android application interface.
 - ML Kit Text Recognition
 - OpenAI API
 
-## Security note
+## Security and permissions
 
 The original API credential was revoked and has been removed from this GitHub-ready copy. The API key value is intentionally left as `YOUR_API_KEY_HERE`. Do not commit real API keys or place production secrets in an Android client. For production use, route requests through a secure backend that stores the API key server-side.
+
+The current Android manifest declares `MANAGE_EXTERNAL_STORAGE`, and `MainActivity` opens the system's all-files-access settings screen on Android 11 and later when this access has not been granted. This is broad file access. Review whether the app truly needs it before granting permission, and consider using Android's Storage Access Framework for user-selected files where possible. The app also requests notification permission on Android 13 and later.
 
 ## Setup
 
